@@ -1,0 +1,324 @@
+/* 专业武术私教收款页面 - 精致暗黑金风格 */
+:root {
+  --gold: #d4af37;
+  --gold-light: #f0e68c;
+  --wechat: #07C160;
+  --alipay: #1677FF;
+  --bg: #0a0a12;
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --text: #f5f5f5;
+  --text-muted: #b0b0b0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body.loaded .container {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bg-decoration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(22, 119, 255, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(7, 193, 96, 0.05) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.logo-circle {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 36px;
+  font-weight: bold;
+  color: #1a1a1a;
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+}
+
+h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: var(--gold-light);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* Intro */
+.intro {
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.intro h2 {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  color: var(--gold-light);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.feature {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 24px 20px;
+  transition: transform 0.3s ease;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+}
+
+.feature .icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.feature p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Payment */
+.payment {
+  text-align: center;
+}
+
+.payment h2 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+  color: var(--gold-light);
+}
+
+.payment-desc {
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  font-size: 1rem;
+}
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.qr-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 28px 20px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.qr-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.wechat::before {
+  background: var(--wechat);
+}
+
+.alipay::before {
+  background: var(--alipay);
+}
+
+.qr-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  font-size: 16px;
+}
+
+.wechat-icon {
+  background: var(--wechat);
+}
+
+.alipay-icon {
+  background: var(--alipay);
+}
+
+.qr-card h3 {
+  font-size: 1.3rem;
+}
+
+.qr-wrapper {
+  position: relative;
+  margin: 0 auto 16px;
+  width: 220px;
+  height: 220px;
+}
+
+.qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.qr-placeholder {
+  display: none;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  padding: 20px;
+  line-height: 1.5;
+}
+
+.tip {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Footer */
+footer {
+  margin-top: 70px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+footer .small {
+  font-size: 0.85rem;
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 680px) {
+  h1 {
+    font-size: 2.1rem;
+  }
+  
+  .qr-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .qr-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .container {
+    padding: 30px 16px 40px;
+  }
+  
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo-circle {
+    width: 64px;
+    height: 64px;
+    font-size: 28px;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+  }
+}
